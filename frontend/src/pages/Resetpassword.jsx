@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
-import Input from "../Components/InputFields";
+import Input from "../Components/InputFields.jsx";
 
 const ResetPassword = () => {
   const { email } = useParams();

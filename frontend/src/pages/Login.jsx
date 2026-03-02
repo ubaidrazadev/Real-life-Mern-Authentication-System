@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-import Input from "../Components/InputFields";
+import Input from "../Components/InputFields.jsx";
 import { Link, useNavigate } from "react-router-dom";
 
 const Login = () => {
