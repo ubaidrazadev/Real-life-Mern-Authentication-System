@@ -6,7 +6,7 @@ import userRouter from './Routes/userRoute.js'
 
 const app = express()
 
-app.use(cors({
+const corsOptions = {
     origin: [
         'https://real-life-mern-authentication-system-frontend-fm7phdt8b.vercel.app',
         'https://real-life-mern-authentication-system-frontend.vercel.app',
@@ -14,9 +14,12 @@ app.use(cors({
     ],
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true
-}));
+}
 
-app.options("*", cors()); 
+app.use(cors(corsOptions));
+
+// ✅ Fixed — '*' → '/{*splat}' for Express v5 compatibility
+app.options('/{*splat}', cors(corsOptions));
 
 app.use(express.json());
 

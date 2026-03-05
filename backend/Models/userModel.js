@@ -33,6 +33,9 @@ const userSchema = new mongoose.Schema({
     otpExpiry: {
         type: Date, default: null
     }
-}, {timestamps: true});
+}, {
+    collection: "Authusers",
+    timestamps: true
+});
 
-export const User = mongoose.model("User", userSchema);
+export const User = mongoose.model("AuthUsers", userSchema);
